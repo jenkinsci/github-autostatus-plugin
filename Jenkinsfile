@@ -14,11 +14,11 @@ buildPlugin(
   configurations: [
     // Test the common case (i.e., a recent LTS release) on both Linux and Windows
     // with same core version as the lowest baseline requested by pom.xml
-    [ platform: 'linux', jdk: '17' ],
+    [ platform: 'linux', jdk: '21' ],
     [ platform: 'windows', jdk: '21' ],
 
     // Test the bleeding edge of the compatibility spectrum (i.e., the latest supported Java runtime).
     // see also https://www.jenkins.io/doc/developer/plugin-development/choosing-jenkins-baseline/
-    [ platform: 'linux', jdk: '25', jenkins: '2.568.1' ],
+    [ platform: 'linux', jdk: '25', jenkins: '2.580.3' ],
   ]
 )
