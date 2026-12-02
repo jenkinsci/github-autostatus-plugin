@@ -63,6 +63,7 @@
     <spotbugs.threshold>Low</spotbugs.threshold>
     <spotless.check.skip>false</spotless.check.skip>
     <ban-junit4-imports.skip>false</ban-junit4-imports.skip>
+    <hpi.strictBundledArtifacts>true</hpi.strictBundledArtifacts>
     <!-- cobertura and jacoco plugins are now archived code,
          not listed in parent pom, and the version won't likely change -->
     <cobertura.plugin.version>1.17</cobertura.plugin.version>
@@ -146,6 +147,12 @@
       <groupId>com.datadoghq</groupId>
       <artifactId>java-dogstatsd-client</artifactId>
       <version>${dogstatsd.version}</version>
+      <exclusions>
+        <exclusion>
+          <groupId>com.github.jnr</groupId>
+          <artifactId>jnr-unixsocket</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
 
     <dependency>
