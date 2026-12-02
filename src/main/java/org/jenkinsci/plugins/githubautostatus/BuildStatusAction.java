@@ -109,10 +109,12 @@ public class BuildStatusAction extends InvisibleAction implements Serializable {
      * @param stageList list of stages if known
      */
     public static BuildStatusAction newAction(Run<?, ?> run, String targetUrl, List<BuildStage> stageList) {
-        return new BuildStatusAction(run, targetUrl, stageList);
+        BuildStatusAction action = new BuildStatusAction(run, stageList);
+        action.connectNotifiers(run, targetUrl);
+        return action;
     }
 
-    protected BuildStatusAction(Run<?, ?> run, String targetUrl, List<BuildStage> stageList) {
+    protected BuildStatusAction(Run<?, ?> run, List<BuildStage> stageList) {
         this.run = run;
         this.jobName = run.getExternalizableId();
         this.buildStatuses = new HashMap<>();
@@ -125,7 +127,6 @@ public class BuildStatusAction extends InvisibleAction implements Serializable {
                 buildStatuses.put(stageItem.getStageName(), stageItem);
             });
         }
-        connectNotifiers(run, targetUrl);
     }
 
     /** Copy constructor */
