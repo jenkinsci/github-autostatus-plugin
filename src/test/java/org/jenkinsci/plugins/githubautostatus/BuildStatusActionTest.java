@@ -126,7 +126,7 @@ public class BuildStatusActionTest {
     public void testInitialStage() throws IOException {
         List<BuildStage> model = new ArrayList<BuildStage>();
         model.add(new BuildStage(stageName));
-        BuildStatusAction instance = new BuildStatusAction(mockRun, targetUrl, model);
+        BuildStatusAction instance = BuildStatusAction.newAction(mockRun, targetUrl, model);
 
         verify(repository).createCommitStatus(sha, GHCommitState.PENDING, targetUrl, "Building stage", stageName);
     }
@@ -138,7 +138,7 @@ public class BuildStatusActionTest {
      */
     @Test
     public void testAddBuildStatusGitHub() throws IOException {
-        BuildStatusAction instance = new BuildStatusAction(mockRun, targetUrl, new ArrayList<>());
+        BuildStatusAction instance = BuildStatusAction.newAction(mockRun, targetUrl, new ArrayList<>());
         instance.addBuildStatus(stageName);
 
         verify(repository).createCommitStatus(sha, GHCommitState.PENDING, targetUrl, "Building stage", stageName);
@@ -151,7 +151,7 @@ public class BuildStatusActionTest {
      */
     @Test
     public void testStageSuccessGitHub() throws IOException {
-        BuildStatusAction instance = new BuildStatusAction(mockRun, targetUrl, new ArrayList<>());
+        BuildStatusAction instance = BuildStatusAction.newAction(mockRun, targetUrl, new ArrayList<>());
         instance.addBuildStatus(stageName);
 
         instance.updateBuildStatusForStage(stageName, BuildStage.State.CompletedSuccess);
@@ -168,7 +168,7 @@ public class BuildStatusActionTest {
      */
     @Test
     public void testStageErrorGitHub() throws IOException {
-        BuildStatusAction instance = new BuildStatusAction(mockRun, targetUrl, new ArrayList<>());
+        BuildStatusAction instance = BuildStatusAction.newAction(mockRun, targetUrl, new ArrayList<>());
         instance.addBuildStatus(stageName);
 
         instance.updateBuildStatusForStage(stageName, BuildStage.State.CompletedError);
@@ -184,7 +184,7 @@ public class BuildStatusActionTest {
      */
     @Test
     public void testIgnoreInvalidStageGitHub() throws IOException {
-        BuildStatusAction instance = new BuildStatusAction(mockRun, targetUrl, new ArrayList<>());
+        BuildStatusAction instance = BuildStatusAction.newAction(mockRun, targetUrl, new ArrayList<>());
 
         instance.updateBuildStatusForStage(stageName, BuildStage.State.CompletedSuccess);
 
@@ -198,7 +198,7 @@ public class BuildStatusActionTest {
      */
     @Test
     public void testSendUnsentPendingStages() throws IOException {
-        BuildStatusAction instance = new BuildStatusAction(mockRun, targetUrl, new ArrayList<>());
+        BuildStatusAction instance = BuildStatusAction.newAction(mockRun, targetUrl, new ArrayList<>());
         instance.addBuildStatus(stageName);
 
         verify(repository).createCommitStatus(sha, GHCommitState.PENDING, targetUrl, "Building stage", stageName);
@@ -211,7 +211,7 @@ public class BuildStatusActionTest {
      */
     @Test
     public void testCloseUpdatesPendingStatuses() throws IOException {
-        BuildStatusAction instance = new BuildStatusAction(mockRun, targetUrl, new ArrayList<>());
+        BuildStatusAction instance = BuildStatusAction.newAction(mockRun, targetUrl, new ArrayList<>());
         instance.addBuildStatus(stageName);
 
         instance.close();
@@ -222,7 +222,7 @@ public class BuildStatusActionTest {
 
     @Test
     public void testIsDeclarativePipelineFalse() throws IOException {
-        BuildStatusAction instance = new BuildStatusAction(mockRun, targetUrl, new ArrayList<>());
+        BuildStatusAction instance = BuildStatusAction.newAction(mockRun, targetUrl, new ArrayList<>());
         instance.setIsDeclarativePipeline(false);
 
         assertFalse(instance.isIsDeclarativePipeline());
@@ -230,7 +230,7 @@ public class BuildStatusActionTest {
 
     @Test
     public void testIsDeclarativePipelineTrue() throws IOException {
-        BuildStatusAction instance = new BuildStatusAction(mockRun, targetUrl, new ArrayList<>());
+        BuildStatusAction instance = BuildStatusAction.newAction(mockRun, targetUrl, new ArrayList<>());
         instance.setIsDeclarativePipeline(true);
 
         assertTrue(instance.isIsDeclarativePipeline());
