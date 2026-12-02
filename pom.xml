@@ -69,7 +69,7 @@
     <jacoco.plugin.version>3.3.7</jacoco.plugin.version>
     <!-- TODO: Find a way to rely on Jenkins datadog-plugin instead -->
     <hpi.bundledArtifacts>java-dogstatsd-client</hpi.bundledArtifacts>
-    <dogstatsd.version>4.4.5</dogstatsd.version>
+    <dogstatsd.version>4.4.6</dogstatsd.version>
     <system-stubs.version>2.1.8</system-stubs.version>
     <ban-commons-lang-2.skip>false</ban-commons-lang-2.skip>
   </properties>
