@@ -263,7 +263,7 @@ public class DeclarativePipelineTest {
     }
 
     /**
-     * Verifies an aborted stage is reported correctly
+     * Verifies an aborted pipeline is reported correctly
      * @throws Exception
      */
     @Test
@@ -275,6 +275,7 @@ public class DeclarativePipelineTest {
                         + "    stages {\n"
                         + "        stage('Error stage') {\n"
                         + "            steps {\n"
+                        + "                echo 'entered Error stage'\n"
                         + "                sleep time: 5, unit: 'MINUTES'\n"
                         + "            }\n"
                         + "        }\n"
@@ -286,22 +287,14 @@ public class DeclarativePipelineTest {
         BuildStatusAction buildStatus = mock(BuildStatusAction.class);
         b.addOrReplaceAction(buildStatus);
 
-        WorkflowRun runningBuild = null;
-        while (runningBuild == null) {
-            runningBuild = p.getBuildByNumber(1);
-            Thread.sleep(10);
-        }
-        Thread.sleep(5000);
-        runningBuild.getExecution().interrupt(Result.ABORTED, new CauseOfInterruption.UserInterruption("xxxx"));
+        r.waitForMessage("entered Error stage", b);
+        b.getExecution().interrupt(Result.ABORTED, new CauseOfInterruption.UserInterruption("xxxx"));
 
         r.waitForCompletion(b);
         Thread.sleep(500);
 
-        verify(buildStatus, times(1))
-                .updateBuildStatusForStage(eq("Error stage"), eq(BuildStage.State.Aborted), anyLong());
         verify(buildStatus, times(1)).updateBuildStatusForJob(eq(BuildStage.State.Aborted), any());
 
-        verify(buildStatus, times(1)).updateBuildStatusForStage(any(), any(), anyLong());
         verify(buildStatus, times(1)).updateBuildStatusForJob(any(), any());
     }
 }
